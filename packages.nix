@@ -254,11 +254,5 @@ in
   };
   xwayland-satellite-unstable = pkgs.callPackage make-xwayland-satellite {
     src = inputs.xwayland-satellite-unstable;
-    patches = [
-      (pkgs.fetchpatch {
-        url = "https://github.com/Supreeeme/xwayland-satellite/pull/570.patch";
-        hash = "sha256-Uipd7PaBniuiAwKclBp6BaE6tfRjlyfSD1MKZBOdH4I=";
-      })
-    ];
   };
 }

@@ -28,7 +28,7 @@ To access this package under `pkgs.niri-stable`, you should use [`overlays.niri`
 
 The latest commit to the development branch of niri.
 
-Currently, this is exactly commit [`b116e1a`](https://github.com/niri-wm/niri/tree/b116e1af4faee2700529609a11d309fd7ba9e8ec) which was authored on `2026-12-08 15:56:36`.
+Currently, this is exactly commit [`7aa0d0e`](https://github.com/niri-wm/niri/tree/7aa0d0ea570a4d71cc709586a0a709ea9ca97a3a) which was authored on `2026-12-09 05:23:37`.
 
 > [!warning]
 > `niri-unstable` is not a released version, there are no stability guarantees, and it may break your workflow from itme to time.

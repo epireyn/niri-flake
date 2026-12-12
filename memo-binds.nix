@@ -72,7 +72,6 @@
   "center-visible-columns"
   "focus-workspace-down"
   "focus-workspace-up"
-  "focus-workspace"
   "focus-workspace-previous"
   "move-window-to-workspace-down"
   "move-window-to-workspace-up"

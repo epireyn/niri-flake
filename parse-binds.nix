@@ -41,27 +41,52 @@ flip short-circuit [
       {
         state,
         actions,
+        buffer,
       }:
       line:
       {
         leading = {
           state = if line == "pub enum Action {" then "actions" else "leading";
           inherit actions;
+          buffer = [ ];
         };
         actions =
           if line == "}" then
             {
               state = "trailing";
               inherit actions;
+              buffer = [ ];
+            }
+          else if hasPrefix "//" (trim line) then
+            {
+              state = "actions";
+              inherit actions buffer;
+            }
+          else if trim line == "#[knuffel(skip)]" then
+            {
+              state = "actions";
+              actions = actions ++ [
+                (concatStringsSep " " buffer)
+                line
+              ];
+              buffer = [ ];
+            }
+          else if (buffer == [ ] && hasSuffix "," line) || hasSuffix ")," line || hasSuffix "}," line then
+            {
+              state = "actions";
+              actions = actions ++ [ (concatStringsSep " " (buffer ++ [ line ])) ];
+              buffer = [ ];
             }
           else
             {
               state = "actions";
-              actions = actions ++ [ line ];
+              inherit actions;
+              buffer = buffer ++ [ (trim line) ];
             };
         trailing = {
           state = "trailing";
           inherit actions;
+          buffer = [ ];
         };
       }
       .${state}
@@ -69,12 +94,14 @@ flip short-circuit [
     {
       state = "leading";
       actions = [ ];
+      buffer = [ ];
     }
   )
   (
     {
       state,
       actions,
+      buffer,
     }:
     assert (state == "trailing");
     actions

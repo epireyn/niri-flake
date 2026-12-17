@@ -3,6 +3,7 @@
 # Dependencies listed here are fetched with `fetchgit` at build time,
 # any other commit falls back to `builtins.fetchGit` during evaluation.
 {
-  "2bfaac35071c939d093102ccb4edec072c55fe5b" = "sha256-dNGbMXg5wDKJulX9X+xK8uK1Ux9Ar6C3feY+9kMIS88="; # https://github.com/Smithay/smithay.git
+  "82b88fd40dfe0c15bf2823d20964082911909d1c" = "sha256-xIE9E7KtlZttOfSjlSUK/Jqmqh8nBnwmfk4JCt9Tyho="; # https://github.com/Smithay/smithay.git
+  "a2890463af474e4ec3f0037d54d53caba2b9f38b" = "sha256-aP/ZTATArRJDxAf8vXTVBh+UFQTVungUYXk5ifr70rI="; # https://github.com/PolyMeilex/libdisplay-info-rs
   "ff5fa7df392cecfba049ffed55cdaa4e98a8e7ef" = "sha256-TV/GTfSvgfVwIFUGoASU7xm38opIBLjLMf1HeNTW07U="; # https://github.com/Smithay/smithay.git
 }

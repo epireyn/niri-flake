@@ -20,11 +20,11 @@
     "niri-unstable": {
       "flake": false,
       "locked": {
-        "lastModified": 1797605635,
-        "narHash": "sha256-8mbVLxAbxESJGMHpPhMMTj1N7Ivihatm6tmSUeRY5RQ=",
+        "lastModified": 1797619936,
+        "narHash": "sha256-N5hGbYFRQ2DmlS5fSRsBRCTv/yV5cqJmn9XjEq9Y8OQ=",
         "owner": "niri-wm",
         "repo": "niri",
-        "rev": "a39237aae728bc79331603437fd43dc392cfdc97",
+        "rev": "042784b74fa9bcdb94818cd16d65a983981694e9",
         "type": "github"
       },
       "original": {

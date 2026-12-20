@@ -26,6 +26,8 @@
   "set-windowed-fullscreen"
   "unset-windowed-fullscreen"
   "focus-window-in-column"
+  "focus-panel-next"
+  "focus-panel-previous"
   "focus-column-left"
   "focus-column-right"
   "focus-column-first"

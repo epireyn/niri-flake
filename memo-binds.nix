@@ -30,6 +30,8 @@
   "unset-windowed-fullscreen"
   "focus-window-in-column"
   "focus-window-previous"
+  "focus-panel-next"
+  "focus-panel-previous"
   "focus-column-left"
   "focus-column-right"
   "focus-column-first"

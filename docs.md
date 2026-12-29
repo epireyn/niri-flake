@@ -3806,7 +3806,7 @@ When true, this rule will match windows opened within the first 60 seconds of ni
 
 
 ## `programs.niri.settings.window-rules.*.block-out-from`
-- type: `null or one of "screencast", "screen-capture"`
+- type: `null or ((submodule) or (one of "screencast", "screen-capture") convertible to it)`
 - default: `null`
 
 Whether to block out this window from screen captures. When the final value of this field is null, it is not blocked out from screen captures.
@@ -3856,6 +3856,66 @@ There are three methods of screencapture in niri:
 
 
 Essentially, use `block-out-from = "screen-capture";` if you want to be sure that the window is never visible to any external tool no matter what; or use `block-out-from = "screencast";` if you want to be able to capture screenshots of the window without its contents normally being visible in a screencast. (at the risk of some tools still leaking the window contents, see above)
+
+> [!important]
+> This option is not yet available in stable niri.
+> 
+> If you wish to modify this option, you should make sure you're using the latest unstable niri.
+> 
+> Otherwise, your system might fail to build.
+
+
+This can also be an attribute set with a `target` field and an optional `kind` field, instead of a plain string:
+
+```nix
+{
+  # Hide the window entirely instead of drawing a black rectangle.
+  block-out-from = {
+    target = "screen-capture";
+    kind = "hide";
+  };
+}
+```
+
+
+
+## `programs.niri.settings.window-rules.*.block-out-from.kind`
+- type: `null or one of "fill", "hide"`
+- default: `null`
+
+> [!important]
+> This option is not yet available in stable niri.
+> 
+> If you wish to modify this option, you should make sure you're using the latest unstable niri.
+> 
+> Otherwise, your system might fail to build.
+
+
+How to block out this window from screen captures.
+
+- `"fill"`: the default. The window is replaced with a solid black rectangle on screen captures.
+- `"hide"`: the window is completely hidden from screen captures, showing whatever is underneath it.
+
+
+> [!caution]
+> With `kind = "hide";`, it's easy to unintentionally show something on a screencast. You could be looking at a blocked-out window that covers some sensitive data, but the screencast will be showing the sensitive data underneath, since the covering window is hidden from the screencast.
+> 
+> The default `"fill"` kind doesn't have this problem, because the screencast would show a black rectangle.
+
+
+
+## `programs.niri.settings.window-rules.*.block-out-from.target`
+- type: `one of "screencast", "screen-capture"`
+
+> [!important]
+> This option is not yet available in stable niri.
+> 
+> If you wish to modify this option, you should make sure you're using the latest unstable niri.
+> 
+> Otherwise, your system might fail to build.
+
+
+What to block out this window from. See the documentation of the parent option for details.
 
 
 ## `programs.niri.settings.window-rules.*.opacity`
@@ -4541,7 +4601,7 @@ When true, this rule will match layer surfaces opened within the first 60 second
 
 
 ## `programs.niri.settings.layer-rules.*.block-out-from`
-- type: `null or one of "screencast", "screen-capture"`
+- type: `null or ((submodule) or (one of "screencast", "screen-capture") convertible to it)`
 - default: `null`
 
 Whether to block out this layer surface from screen captures. When the final value of this field is null, it is not blocked out from screen captures.
@@ -4591,6 +4651,66 @@ There are three methods of screencapture in niri:
 
 
 Essentially, use `block-out-from = "screen-capture";` if you want to be sure that the layer surface is never visible to any external tool no matter what; or use `block-out-from = "screencast";` if you want to be able to capture screenshots of the layer surface without its contents normally being visible in a screencast. (at the risk of some tools still leaking the layer surface contents, see above)
+
+> [!important]
+> This option is not yet available in stable niri.
+> 
+> If you wish to modify this option, you should make sure you're using the latest unstable niri.
+> 
+> Otherwise, your system might fail to build.
+
+
+This can also be an attribute set with a `target` field and an optional `kind` field, instead of a plain string:
+
+```nix
+{
+  # Hide the window entirely instead of drawing a black rectangle.
+  block-out-from = {
+    target = "screen-capture";
+    kind = "hide";
+  };
+}
+```
+
+
+
+## `programs.niri.settings.layer-rules.*.block-out-from.kind`
+- type: `null or one of "fill", "hide"`
+- default: `null`
+
+> [!important]
+> This option is not yet available in stable niri.
+> 
+> If you wish to modify this option, you should make sure you're using the latest unstable niri.
+> 
+> Otherwise, your system might fail to build.
+
+
+How to block out this layer surface from screen captures.
+
+- `"fill"`: the default. The layer surface is replaced with a solid black rectangle on screen captures.
+- `"hide"`: the layer surface is completely hidden from screen captures, showing whatever is underneath it.
+
+
+> [!caution]
+> With `kind = "hide";`, it's easy to unintentionally show something on a screencast. You could be looking at a blocked-out window that covers some sensitive data, but the screencast will be showing the sensitive data underneath, since the covering window is hidden from the screencast.
+> 
+> The default `"fill"` kind doesn't have this problem, because the screencast would show a black rectangle.
+
+
+
+## `programs.niri.settings.layer-rules.*.block-out-from.target`
+- type: `one of "screencast", "screen-capture"`
+
+> [!important]
+> This option is not yet available in stable niri.
+> 
+> If you wish to modify this option, you should make sure you're using the latest unstable niri.
+> 
+> Otherwise, your system might fail to build.
+
+
+What to block out this layer surface from. See the documentation of the parent option for details.
 
 
 ## `programs.niri.settings.layer-rules.*.opacity`

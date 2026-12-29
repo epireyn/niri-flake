@@ -261,10 +261,55 @@ let
               }
               {
                 options.block-out-from =
-                  nullable (enum [
-                    "screencast"
-                    "screen-capture"
-                  ])
+                  nullable (
+                    types.coercedTo
+                      (enum [
+                        "screencast"
+                        "screen-capture"
+                      ])
+                      (target: { inherit target; })
+                      (record {
+                        target =
+                          required (enum [
+                            "screencast"
+                            "screen-capture"
+                          ])
+                          // {
+                            description = ''
+                              ${unstable-note}
+
+                              What to block out this ${surface} from. See the documentation of the parent option for details.
+                            '';
+                          };
+                        kind =
+                          nullable (enum [
+                            "fill"
+                            "hide"
+                          ])
+                          // {
+                            description = ''
+                              ${unstable-note}
+
+                              How to block out this ${surface} from screen captures.
+
+                              ${fmt.list [
+                                ''
+                                  ${fmt.code ''"fill"''}: the default. The ${surface} is replaced with a solid black rectangle on screen captures.
+                                ''
+                                ''
+                                  ${fmt.code ''"hide"''}: the ${surface} is completely hidden from screen captures, showing whatever is underneath it.
+                                ''
+                              ]}
+
+                              ${fmt.admonition.caution ''
+                                With ${fmt.code ''kind = "hide";''}, it's easy to unintentionally show something on a screencast. You could be looking at a blocked-out window that covers some sensitive data, but the screencast will be showing the sensitive data underneath, since the covering window is hidden from the screencast.
+
+                                The default ${fmt.code ''"fill"''} kind doesn't have this problem, because the screencast would show a black rectangle.
+                              ''}
+                            '';
+                          };
+                      })
+                  )
                   // {
                     description = ''
                       Whether to block out this ${surface} from screen captures. When the final value of this field is null, it is not blocked out from screen captures.
@@ -358,11 +403,30 @@ let
                       ''}
 
                       Essentially, use ${fmt.code ''block-out-from = "screen-capture";''} if you want to be sure that the ${surface} is never visible to any external tool no matter what; or use ${fmt.code ''block-out-from = "screencast";''} if you want to be able to capture screenshots of the ${surface} without its contents normally being visible in a screencast. (at the risk of some tools still leaking the ${surface} contents, see above)
+
+                      ${unstable-note}
+
+                      This can also be an attribute set with a ${fmt.code "target"} field and an optional ${fmt.code "kind"} field, instead of a plain string:
+
+                      ${fmt.nix-code-block ''
+                        {
+                          # Hide the window entirely instead of drawing a black rectangle.
+                          block-out-from = {
+                            target = "screen-capture";
+                            kind = "hide";
+                          };
+                        }
+                      ''}
                     '';
                   };
                 render = config: [
                   (lib.mkIf (config.block-out-from != null) [
-                    (kdl.leaf "block-out-from" config.block-out-from)
+                    (kdl.leaf "block-out-from" (
+                      [ config.block-out-from.target ]
+                      ++ lib.optional (config.block-out-from.kind == "hide") {
+                        inherit (config.block-out-from) kind;
+                      }
+                    ))
                   ])
                 ];
               }

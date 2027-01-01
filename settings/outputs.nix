@@ -225,6 +225,33 @@ in
                   ])
                 ];
               }
+              {
+                options.max-bpc =
+                  nullable (
+                    types.enum [
+                      6
+                      8
+                      10
+                      12
+                      14
+                      16
+                    ]
+                  )
+                  // {
+                    description = ''
+                      Set the maximum bits per channel (BPC) for this output.
+
+                      You do not need to set this option normally. It influences the encoding of the display signal on the wire and is not directly related to the color bitness or framebuffer format.
+
+                      Setting max-bpc to a low value may help if you hit a bandwidth issue (can't set a monitor configuration that works on other compositor). Otherwise, you're advised to leave it unset (keeping a default, usually high value) and let the GPU driver figure things out automatically.
+                    '';
+                  };
+                render = config: [
+                  (lib.mkIf (config.max-bpc != null) [
+                    (kdl.leaf "max-bpc" config.max-bpc)
+                  ])
+                ];
+              }
               appearance.output
               interactions.output
             ]

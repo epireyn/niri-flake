@@ -14,7 +14,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
 
-    niri-stable.url = "github:niri-wm/niri/v26.04";
+    niri-stable.url = "github:niri-wm/niri/v26.12";
     niri-unstable.url = "github:niri-wm/niri";
 
     xwayland-satellite-stable.url = "github:Supreeeme/xwayland-satellite/v0.8.3";
@@ -296,6 +296,7 @@
               environment.systemPackages = [
                 pkgs.xdg-utils
                 cfg.package
+                pkgs.gnome-control-center
               ];
               xdg = {
                 autostart.enable = nixpkgs.lib.mkDefault true;
@@ -309,10 +310,15 @@
 
               xdg.portal = {
                 enable = true;
-                extraPortals = nixpkgs.lib.mkIf (
-                  !cfg.package.cargoBuildNoDefaultFeatures
-                  || builtins.elem "xdp-gnome-screencast" cfg.package.cargoBuildFeatures
-                ) [ pkgs.xdg-desktop-portal-gnome ];
+                extraPortals = [
+                  (nixpkgs.lib.mkIf (
+                    !cfg.package.cargoBuildNoDefaultFeatures
+                    || builtins.elem "xdp-gnome-screencast" cfg.package.cargoBuildFeatures
+                  ) pkgs.xdg-desktop-portal-gnome)
+
+                  pkgs.xdg-desktop-portal-gtk # Set as default fallback in niri-portals.conf
+                  pkgs.oo7-portal # Set as the default secret portal provider
+                ];
                 configPackages = [ cfg.package ];
               };
 
@@ -363,14 +369,22 @@
           };
 
           config = nixpkgs.lib.mkIf cfg.enable {
-            home.packages = [ cfg.package ];
+            home.packages = [
+              cfg.package
+              pkgs.gnome-control-center
+            ];
             services.gnome-keyring.enable = true;
             xdg.portal = {
               enable = true;
-              extraPortals = nixpkgs.lib.mkIf (
-                !cfg.package.cargoBuildNoDefaultFeatures
-                || builtins.elem "xdp-gnome-screencast" cfg.package.cargoBuildFeatures
-              ) [ pkgs.xdg-desktop-portal-gnome ];
+              extraPortals = [
+                (nixpkgs.lib.mkIf (
+                  !cfg.package.cargoBuildNoDefaultFeatures
+                  || builtins.elem "xdp-gnome-screencast" cfg.package.cargoBuildFeatures
+                ) pkgs.xdg-desktop-portal-gnome)
+
+                pkgs.xdg-desktop-portal-gtk # Set as default fallback in niri-portals.conf
+                pkgs.oo7-portal # Set as the default secret portal provider
+              ];
               configPackages = [ cfg.package ];
             };
           };

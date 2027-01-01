@@ -48,7 +48,6 @@ let
       seatd,
       libinput,
       libxkbcommon,
-      libdisplay-info_0_3 ? libdisplay-info,
       libdisplay-info,
       pango,
       withDbus ? true,
@@ -58,7 +57,6 @@ let
       fetchzip,
       runCommand,
     }:
-    assert libdisplay-info_0_3.version == "0.3.0";
     rustPlatform.buildRustPackage {
       pname = "niri";
       version = package-version src;
@@ -77,7 +75,7 @@ let
         libglvnd
         seatd
         libinput
-        libdisplay-info_0_3
+        libdisplay-info
         libxkbcommon
         pango
       ]
@@ -153,6 +151,10 @@ let
           install -Dm0644 resources/dinit/niri{,-shutdown} -t $out/lib/dinit.d/user
         ''
         + ''
+          install -Dm0644 resources/rs.bxt.niri.desktop -t $out/applications
+          install -Dm0644 resources/niri.png -t $out/share/icons/hicolor/256x256/apps
+          install -Dm0644 resources/niri.svg -t $out/share/icons/hicolor/scalable/apps
+
           installShellCompletion --cmd niri \
             --bash <($out/bin/niri completions bash) \
             --zsh <($out/bin/niri completions zsh) \

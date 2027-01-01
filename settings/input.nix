@@ -839,17 +839,26 @@ in
               default = null;
               type = lib.types.nullOr types.str;
               description = ''
-                The maximum proportion of the screen to scroll at a time (expressed in percent)
+                The maximum proportion of the screen to scroll at a time (expressed in percent).
               '';
+            };
+            outputs-only = lib.mkOption {
+              type = types.bool;
+              default = false;
+              description = "When true, focus only changes between monitors and not individual windows.";
             };
           });
         };
         render = config: [
           (lib.mkIf (config.focus-follows-mouse != null && config.focus-follows-mouse.enable) [
             (kdl.leaf "focus-follows-mouse" (
-              lib.optionalAttrs (config.focus-follows-mouse.max-scroll-amount != null) {
+
+              (lib.optionalAttrs (config.focus-follows-mouse.max-scroll-amount != null) {
                 inherit (config.focus-follows-mouse) max-scroll-amount;
-              }
+              })
+              // (lib.optionalAttrs config.focus-follows-mouse.outputs-only {
+                inherit (config.focus-follows-mouse) outputs-only;
+              })
             ))
           ])
         ];

@@ -15,7 +15,7 @@ You should preferably not be using these outputs directly. Instead, you should u
 
 The latest stable tagged version of niri, along with potential patches.
 
-Currently, this is release [`26.04`](https://github.com/niri-wm/niri/releases/tag/26.04) with no additional patches.
+Currently, this is release [`26.12`](https://github.com/niri-wm/niri/releases/tag/26.12) with no additional patches.
 
 
 
@@ -1151,8 +1151,14 @@ Whether to enable the focus following the mouse.
 - type: `null or string`
 - default: `null`
 
-The maximum proportion of the screen to scroll at a time (expressed in percent)
+The maximum proportion of the screen to scroll at a time (expressed in percent).
 
+
+## `programs.niri.settings.input.focus-follows-mouse.outputs-only`
+- type: `boolean`
+- default: `false`
+
+When true, focus only changes between monitors and not individual windows.
 
 ## `programs.niri.settings.input.workspace-auto-back-and-forth`
 - type: `null or boolean`
@@ -2602,6 +2608,15 @@ VRR is also known as Adaptive Sync, FreeSync, and G-Sync.
 Setting this to `"on-demand"` will enable VRR only when a window with [`window-rules.*.variable-refresh-rate`](#programsnirisettingswindow-rulesvariable-refresh-rate) is present on this output.
 
 
+## `programs.niri.settings.outputs.<name>.drm-lease`
+- type: `boolean`
+- default: `false`
+
+Force this output to be offered for DRM leasing instead of being used as a regular monitor.
+
+Normally, niri automatically offers connectors with the non-desktop DRM property for DRM leasing (e.g. VR headsets). However, some drivers (notably NVIDIA) do not always set this property. In that case, you can use this option to manually mark the output for leasing.
+
+
 ## `programs.niri.settings.outputs.<name>.focus-at-startup`
 - type: `boolean`
 - default: `false`
@@ -2611,6 +2626,17 @@ Focus this output by default when niri starts.
 If multiple outputs with `focus-at-startup` are connected, then the one with the key that sorts first will be focused. You can change the key to affect the sorting order, and set [`outputs.<name>.name`](#programsnirisettingsoutputsnamename) to be the actual name of the output.
 
 When none of the connected outputs are explicitly focus-at-startup, niri will focus the first one sorted by name (same output sorting as used elsewhere in niri).
+
+
+## `programs.niri.settings.outputs.<name>.max-bpc`
+- type: `null or one of 6, 8, 10, 12, 14, 16`
+- default: `null`
+
+Set the maximum bits per channel (BPC) for this output.
+
+You do not need to set this option normally. It influences the encoding of the display signal on the wire and is not directly related to the color bitness or framebuffer format.
+
+Setting max-bpc to a low value may help if you hit a bandwidth issue (can't set a monitor configuration that works on other compositor). Otherwise, you're advised to leave it unset (keeping a default, usually high value) and let the GPU driver figure things out automatically.
 
 
 ## `programs.niri.settings.outputs.<name>.backdrop-color`

@@ -196,6 +196,20 @@ in
                 ];
               }
               {
+                options.drm-lease = optional types.bool false // {
+                  description = ''
+                    Force this output to be offered for DRM leasing instead of being used as a regular monitor.
+
+                    Normally, niri automatically offers connectors with the non-desktop DRM property for DRM leasing (e.g. VR headsets). However, some drivers (notably NVIDIA) do not always set this property. In that case, you can use this option to manually mark the output for leasing.
+                  '';
+                };
+                render = config: [
+                  (lib.mkIf (config.drm-lease) [
+                    (kdl.flag "drm-lease")
+                  ])
+                ];
+              }
+              {
                 options.focus-at-startup = optional types.bool false // {
                   description = ''
                     Focus this output by default when niri starts.

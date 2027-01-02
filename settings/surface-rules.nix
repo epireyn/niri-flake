@@ -948,6 +948,27 @@ in
             ])
           ];
         }
+        {
+          options.focus-on-type-in-overview = optional types.bool false // {
+            description = ''
+              Set to ${fmt.code "true"} to make niri focus this surface when typing in the Overview. It is intended for app launchers, to enable "type to search" integration.
+
+              The layer surface must be mapped and have on-demand keyboard focus.
+
+              See the ${
+                fmt.masked-link {
+                  href = "https://niri-wm.github.io/niri/Configuration%3A-Layer-Rules.html#focus-on-type-in-overview";
+                  content = "note in niri's documentation";
+                }
+              } for further explanation.
+            '';
+          };
+          render = config: [
+            (lib.mkIf (config.focus-on-type-in-overview == true) [
+              (kdl.leaf "focus-on-type-in-overview" config.focus-on-type-in-overview)
+            ])
+          ];
+        }
       ];
     };
     render = config: map (r: r.rendered) config.layer-rules;

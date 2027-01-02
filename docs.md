@@ -4827,6 +4827,17 @@ Set to `true` to place the surface into the backdrop visible in the Overview and
 This will only work for background layer surfaces that ignore exclusive zones (typical for wallpaper tools). Layers within the backdrop will ignore all input.
 
 
+## `programs.niri.settings.layer-rules.*.focus-on-type-in-overview`
+- type: `boolean`
+- default: `false`
+
+Set to `true` to make niri focus this surface when typing in the Overview. It is intended for app launchers, to enable "type to search" integration.
+
+The layer surface must be mapped and have on-demand keyboard focus.
+
+See the [note in niri's documentation](https://niri-wm.github.io/niri/Configuration%3A-Layer-Rules.html#focus-on-type-in-overview) for further explanation.
+
+
 ## `programs.niri.settings.layer-rules.*.baba-is-float`
 - type: `null or boolean`
 - default: `null`

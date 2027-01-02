@@ -4429,6 +4429,16 @@ The default behavior, when this rule is null, picks between focusing and marking
 Forces your mouse to stay within the window while the window is in focus. Primarily intended for games that do not properly grab the mouse.
 
 
+## `programs.niri.settings.window-rules.*.pinch-sensitivity`
+- type: `floating point number or signed integer`
+- default: `1.000000`
+
+Set the sensitivity of pinch gestures sent to a window.
+
+This will be multiplied with the pinch sensitivity set for your touchpad in the [`input.touchpad.pinch-sensitivity`](#programsnirisettingsinputtouchpadpinch-sensitivity)
+Values above `1.0` increase sensitivity, values below `1.0` decrease it.
+
+
 ## `programs.niri.settings.window-rules.*.baba-is-float`
 - type: `null or boolean`
 - default: `null`

@@ -853,6 +853,22 @@ in
             ])
           ];
         }
+        {
+          options.pinch-sensitivity = optional float-or-int 1.0 // {
+            description = ''
+              Set the sensitivity of pinch gestures sent to a window.
+
+              This will be multiplied with the pinch sensitivity set for your touchpad in the ${fmt.link-opt (subopts (subopts toplevel-options.input).touchpad).pinch-sensitivity}
+              Values above ${fmt.code "1.0"} increase sensitivity, values below ${fmt.code "1.0"} decrease it.
+            '';
+          };
+
+          render = config: [
+            (lib.mkIf (config.pinch-sensitivity != 1.0) [
+              (kdl.leaf "pinch-sensitivity" config.pinch-sensitivity)
+            ])
+          ];
+        }
       ];
     };
     render = config: map (r: r.rendered) config.window-rules;

@@ -1317,6 +1317,31 @@ If an action takes properties and positional arguments, you can write it like th
 }
 ```
 
+There is also a set of functions available under `config.lib.niri.actions`.
+
+Usage is like so:
+
+```nix
+{
+    programs.niri.settings.binds = with config.lib.niri.actions; {
+    "XF86AudioRaiseVolume".action = spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1+";
+    "XF86AudioLowerVolume".action = spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1-";
+
+    "Mod+D".action = spawn "fuzzel";
+    "Mod+1".action = focus-workspace 1;
+
+    "Mod+Shift+E".action = quit;
+    "Mod+Ctrl+Shift+E".action = quit { skip-confirmation=true; };
+
+    "Mod+Plus".action = set-column-width "+10%";
+    }
+}
+```
+
+
+Keep in mind that each one of these attributes (i.e. the nix bindings) are actually identical functions with different node names, and they can take arbitrarily many arguments. The documentation here is based on the *real* acceptable arguments for these actions, but the nix bindings do not enforce this. If you pass the wrong arguments, niri will reject the config file, but evaluation will proceed without problems.
+
+For actions that don't take any arguments, just use the corresponding attribute from `config.lib.niri.actions`.
 
 
 ## `programs.niri.settings.binds.<name>.press`

@@ -4388,10 +4388,14 @@ The `x` and `y` fields are the distances from the edge of the screen to the edge
 
 
 ## `programs.niri.settings.window-rules.*.variable-refresh-rate`
-- type: `null or boolean`
-- default: `null`
+- type: `one of false, "fullscreen-only", true`
+- default: `false`
 
-Takes effect only when the window is on an output with [`outputs.<name>.variable-refresh-rate`](#programsnirisettingsoutputsnamevariable-refresh-rate) set to `"on-demand"`. If the final value of this field is true, then the output will enable variable refresh rate when this window is present on it.
+Takes effect only when the window is on an output with [`outputs.<name>.variable-refresh-rate`](#programsnirisettingsoutputsnamevariable-refresh-rate) set to `"on-demand"`.
+
+If the final value of this field is true, then the output will enable variable refresh rate when this window is present on it.
+
+If the final value of this field is "fullscreen-only", activate on-demand VRR only when this window is fullscreen on this output. The window must cover the entire screen (i.e. the top layer-shell layer is hidden).
 
 
 ## `programs.niri.settings.window-rules.*.scroll-factor`

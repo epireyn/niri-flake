@@ -776,13 +776,23 @@ in
           ];
         }
         {
-          options.variable-refresh-rate = nullable types.bool // {
-            description = ''
-              Takes effect only when the window is on an output with ${fmt.link-opt (subopts toplevel-options.outputs).variable-refresh-rate} set to ${fmt.code ''"on-demand"''}. If the final value of this field is true, then the output will enable variable refresh rate when this window is present on it.
-            '';
-          };
+          options.variable-refresh-rate =
+            optional (types.enum [
+              false
+              "fullscreen-only"
+              true
+            ]) false
+            // {
+              description = ''
+                Takes effect only when the window is on an output with ${fmt.link-opt (subopts toplevel-options.outputs).variable-refresh-rate} set to ${fmt.code ''"on-demand"''}.
+
+                If the final value of this field is true, then the output will enable variable refresh rate when this window is present on it.
+
+                If the final value of this field is "fullscreen-only", activate on-demand VRR only when this window is fullscreen on this output. The window must cover the entire screen (i.e. the top layer-shell layer is hidden).
+              '';
+            };
           render = config: [
-            (lib.mkIf (config.variable-refresh-rate != null) [
+            (lib.mkIf (config.variable-refresh-rate != false) [
               (kdl.leaf "variable-refresh-rate" config.variable-refresh-rate)
             ])
           ];

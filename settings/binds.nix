@@ -247,8 +247,6 @@ in
                   };
                   options.press = nullable kdl.types.kdl-leaf // {
                     description = ''
-                      ${unstable-note}
-
                       Same as ${fmt.link-opt options.action}. It is the default action, to use alongside ${fmt.link-opt options.release} if necessary.
 
                       By default, any bind with both press and release action does not repeat. You can explicitly set repeat=true if needed
@@ -256,8 +254,6 @@ in
                   };
                   options.release = nullable kdl.types.kdl-leaf // {
                     description = ''
-                      ${unstable-note}
-
                       Similar to ${fmt.link-opt options.action} and ${fmt.link-opt options.press}, but only triggers when the keybind is released.
 
                       Useful for binding modifier keys to actions when pressed on their own. Read more on ${

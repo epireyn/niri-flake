@@ -613,8 +613,6 @@ in
                   {
                     options.pinch-sensitivity = optional float-or-int 1.0 // {
                       description = ''
-                        ${unstable-note}
-
                         Sensitivity multiplicator when pinching. Defaults to ${fmt.code "1.0"}.
 
                         Values above ${fmt.code "1.0"} increase sensitivity, values below ${fmt.code "1.0"} decrease it.
@@ -767,8 +765,6 @@ in
                 {
                   options.map-to-focused-window = optional types.bool false // {
                     description = ''
-                      ${unstable-note}
-
                       Maps the tablet to the focused window's geometry, takes precedence over ${fmt.code "map-to-focused-output"} and ${fmt.code "map-to-output"}. Falls back to those when no window is focused (for example, in the overview).
 
                       When the tablet is also mapped to a specific output via ${fmt.code "map-to-output"}, the current option maps the tablet to the active window on that output. If the tablet isn't mapped to any specific output, it will map the tablet to the current focused window regardless of where it is.

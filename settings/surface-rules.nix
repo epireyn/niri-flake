@@ -276,8 +276,6 @@ let
                           ])
                           // {
                             description = ''
-                              ${unstable-note}
-
                               What to block out this ${surface} from. See the documentation of the parent option for details.
                             '';
                           };
@@ -288,8 +286,6 @@ let
                           ])
                           // {
                             description = ''
-                              ${unstable-note}
-
                               How to block out this ${surface} from screen captures.
 
                               ${fmt.list [
@@ -403,8 +399,6 @@ let
                       ''}
 
                       Essentially, use ${fmt.code ''block-out-from = "screen-capture";''} if you want to be sure that the ${surface} is never visible to any external tool no matter what; or use ${fmt.code ''block-out-from = "screencast";''} if you want to be able to capture screenshots of the ${surface} without its contents normally being visible in a screencast. (at the risk of some tools still leaking the ${surface} contents, see above)
-
-                      ${unstable-note}
 
                       This can also be an attribute set with a ${fmt.code "target"} field and an optional ${fmt.code "kind"} field, instead of a plain string:
 
@@ -819,8 +813,6 @@ in
             )
             // {
               description = ''
-                ${unstable-note}
-
                 Set what niri does when a window requests activation through xdg-activation.
                 ${fmt.list [
                   ''"ignore": do nothing: neither focus the window nor mark it urgent.''

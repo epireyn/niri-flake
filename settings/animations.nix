@@ -96,8 +96,6 @@ let
                   };
                   path = nullable (types.pathWith { }) // {
                     description = ''
-                      ${unstable-note}
-
                       Path to a file containing the GLSL shader.
                     '';
                   };

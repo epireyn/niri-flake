@@ -632,14 +632,6 @@ Maps the tablet to the focused output, taking precedence over `map-to-output`
 - type: `boolean`
 - default: `false`
 
-> [!important]
-> This option is not yet available in stable niri.
-> 
-> If you wish to modify this option, you should make sure you're using the latest unstable niri.
-> 
-> Otherwise, your system might fail to build.
-
-
 Maps the tablet to the focused window's geometry, takes precedence over `map-to-focused-output` and `map-to-output`. Falls back to those when no window is focused (for example, in the overview).
 
 When the tablet is also mapped to a specific output via `map-to-output`, the current option maps the tablet to the active window on that output. If the tablet isn't mapped to any specific output, it will map the tablet to the current focused window regardless of where it is.
@@ -851,14 +843,6 @@ Further reading:
 ## `programs.niri.settings.input.touchpad.pinch-sensitivity`
 - type: `floating point number or signed integer`
 - default: `1.000000`
-
-> [!important]
-> This option is not yet available in stable niri.
-> 
-> If you wish to modify this option, you should make sure you're using the latest unstable niri.
-> 
-> Otherwise, your system might fail to build.
-
 
 Sensitivity multiplicator when pinching. Defaults to `1.0`.
 
@@ -1348,14 +1332,6 @@ For actions that don't take any arguments, just use the corresponding attribute 
 - type: `null or kdl leaf`
 - default: `null`
 
-> [!important]
-> This option is not yet available in stable niri.
-> 
-> If you wish to modify this option, you should make sure you're using the latest unstable niri.
-> 
-> Otherwise, your system might fail to build.
-
-
 Same as [`binds.<name>.action`](#programsnirisettingsbindsnameaction). It is the default action, to use alongside [`binds.<name>.release`](#programsnirisettingsbindsnamerelease) if necessary.
 
 By default, any bind with both press and release action does not repeat. You can explicitly set repeat=true if needed
@@ -1364,14 +1340,6 @@ By default, any bind with both press and release action does not repeat. You can
 ## `programs.niri.settings.binds.<name>.release`
 - type: `null or kdl leaf`
 - default: `null`
-
-> [!important]
-> This option is not yet available in stable niri.
-> 
-> If you wish to modify this option, you should make sure you're using the latest unstable niri.
-> 
-> Otherwise, your system might fail to build.
-
 
 Similar to [`binds.<name>.action`](#programsnirisettingsbindsnameaction) and [`binds.<name>.press`](#programsnirisettingsbindsnamepress), but only triggers when the keybind is released.
 
@@ -1611,14 +1579,6 @@ Individual hot corners cannot be enabled/disabled separately. This option config
 - type: `null or path`
 - default: `null`
 
-> [!important]
-> This option is not yet available in stable niri.
-> 
-> If you wish to modify this option, you should make sure you're using the latest unstable niri.
-> 
-> Otherwise, your system might fail to build.
-
-
 Path to a file containing the GLSL shader.
 
 
@@ -1656,14 +1616,6 @@ See: https://github.com/niri-wm/niri/wiki/Configuration:-Animations#custom-shade
 - type: `null or path`
 - default: `null`
 
-> [!important]
-> This option is not yet available in stable niri.
-> 
-> If you wish to modify this option, you should make sure you're using the latest unstable niri.
-> 
-> Otherwise, your system might fail to build.
-
-
 Path to a file containing the GLSL shader.
 
 
@@ -1700,14 +1652,6 @@ See: https://github.com/niri-wm/niri/wiki/Configuration:-Animations#custom-shade
 ## `programs.niri.settings.animations.window-resize.custom-shader.path`
 - type: `null or path`
 - default: `null`
-
-> [!important]
-> This option is not yet available in stable niri.
-> 
-> If you wish to modify this option, you should make sure you're using the latest unstable niri.
-> 
-> Otherwise, your system might fail to build.
-
 
 Path to a file containing the GLSL shader.
 
@@ -2003,14 +1947,6 @@ See also [`overview.backdrop-color`](#programsnirisettingsoverviewbackdrop-color
 ## `programs.niri.settings.layout.fullscreen-backdrop-color`
 - type: `null or string`
 - default: `null`
-
-> [!important]
-> This option is not yet available in stable niri.
-> 
-> If you wish to modify this option, you should make sure you're using the latest unstable niri.
-> 
-> Otherwise, your system might fail to build.
-
 
 Background color drawn behind fullscreen windows. It is black by default, you can set it to transparent to have semitransparent window background (in case blur or transparency is enabled).
 
@@ -2692,14 +2628,6 @@ See also [`outputs.<name>.backdrop-color`](#programsnirisettingsoutputsnamebackd
 - type: `null or string`
 - default: `null`
 
-> [!important]
-> This option is not yet available in stable niri.
-> 
-> If you wish to modify this option, you should make sure you're using the latest unstable niri.
-> 
-> Otherwise, your system might fail to build.
-
-
 Background color drawn behind fullscreen windows. It is black by default, you can set it to transparent to have semitransparent window background (in case blur or transparency is enabled).
 
 
@@ -3201,15 +3129,7 @@ The name of the workspace. You set this manually if you want the keys to be orde
 
 The name of the output the workspace should be assigned to.
 
-[Unstable] Also supports lists. If the first output is not connected, the workspace will open on the second output, and so on. The output order is reevaluated whenever outputs connect or disconnect. Connecting a higher-priority output will move the workspace there.
-
-> [!important]
-> This option is not yet available in stable niri.
-> 
-> If you wish to modify this option, you should make sure you're using the latest unstable niri.
-> 
-> Otherwise, your system might fail to build.
-
+Also supports lists. If the first output is not connected, the workspace will open on the second output, and so on. The output order is reevaluated whenever outputs connect or disconnect. Connecting a higher-priority output will move the workspace there.
 
 
 <!-- programs.niri.settings.workspaces.<name>.layout -->
@@ -3228,14 +3148,6 @@ See also [`outputs.<name>.backdrop-color`](#programsnirisettingsoutputsnamebackd
 ## `programs.niri.settings.workspaces.<name>.layout.fullscreen-backdrop-color`
 - type: `null or string`
 - default: `null`
-
-> [!important]
-> This option is not yet available in stable niri.
-> 
-> If you wish to modify this option, you should make sure you're using the latest unstable niri.
-> 
-> Otherwise, your system might fail to build.
-
 
 Background color drawn behind fullscreen windows. It is black by default, you can set it to transparent to have semitransparent window background (in case blur or transparency is enabled).
 
@@ -3908,14 +3820,6 @@ There are three methods of screencapture in niri:
 
 Essentially, use `block-out-from = "screen-capture";` if you want to be sure that the window is never visible to any external tool no matter what; or use `block-out-from = "screencast";` if you want to be able to capture screenshots of the window without its contents normally being visible in a screencast. (at the risk of some tools still leaking the window contents, see above)
 
-> [!important]
-> This option is not yet available in stable niri.
-> 
-> If you wish to modify this option, you should make sure you're using the latest unstable niri.
-> 
-> Otherwise, your system might fail to build.
-
-
 This can also be an attribute set with a `target` field and an optional `kind` field, instead of a plain string:
 
 ```nix
@@ -3934,14 +3838,6 @@ This can also be an attribute set with a `target` field and an optional `kind` f
 - type: `null or one of "fill", "hide"`
 - default: `null`
 
-> [!important]
-> This option is not yet available in stable niri.
-> 
-> If you wish to modify this option, you should make sure you're using the latest unstable niri.
-> 
-> Otherwise, your system might fail to build.
-
-
 How to block out this window from screen captures.
 
 - `"fill"`: the default. The window is replaced with a solid black rectangle on screen captures.
@@ -3957,14 +3853,6 @@ How to block out this window from screen captures.
 
 ## `programs.niri.settings.window-rules.*.block-out-from.target`
 - type: `one of "screencast", "screen-capture"`
-
-> [!important]
-> This option is not yet available in stable niri.
-> 
-> If you wish to modify this option, you should make sure you're using the latest unstable niri.
-> 
-> Otherwise, your system might fail to build.
-
 
 What to block out this window from. See the documentation of the parent option for details.
 
@@ -4520,14 +4408,6 @@ Takes effect only when the window is on an output with [`outputs.<name>.variable
 - type: `null or one of "ignore", "set-urgent", "focus"`
 - default: `null`
 
-> [!important]
-> This option is not yet available in stable niri.
-> 
-> If you wish to modify this option, you should make sure you're using the latest unstable niri.
-> 
-> Otherwise, your system might fail to build.
-
-
 Set what niri does when a window requests activation through xdg-activation.
 - "ignore": do nothing: neither focus the window nor mark it urgent.
 - "set-urgent": always mark the window urgent instead of focusing it.
@@ -4703,14 +4583,6 @@ There are three methods of screencapture in niri:
 
 Essentially, use `block-out-from = "screen-capture";` if you want to be sure that the layer surface is never visible to any external tool no matter what; or use `block-out-from = "screencast";` if you want to be able to capture screenshots of the layer surface without its contents normally being visible in a screencast. (at the risk of some tools still leaking the layer surface contents, see above)
 
-> [!important]
-> This option is not yet available in stable niri.
-> 
-> If you wish to modify this option, you should make sure you're using the latest unstable niri.
-> 
-> Otherwise, your system might fail to build.
-
-
 This can also be an attribute set with a `target` field and an optional `kind` field, instead of a plain string:
 
 ```nix
@@ -4729,14 +4601,6 @@ This can also be an attribute set with a `target` field and an optional `kind` f
 - type: `null or one of "fill", "hide"`
 - default: `null`
 
-> [!important]
-> This option is not yet available in stable niri.
-> 
-> If you wish to modify this option, you should make sure you're using the latest unstable niri.
-> 
-> Otherwise, your system might fail to build.
-
-
 How to block out this layer surface from screen captures.
 
 - `"fill"`: the default. The layer surface is replaced with a solid black rectangle on screen captures.
@@ -4752,14 +4616,6 @@ How to block out this layer surface from screen captures.
 
 ## `programs.niri.settings.layer-rules.*.block-out-from.target`
 - type: `one of "screencast", "screen-capture"`
-
-> [!important]
-> This option is not yet available in stable niri.
-> 
-> If you wish to modify this option, you should make sure you're using the latest unstable niri.
-> 
-> Otherwise, your system might fail to build.
-
 
 What to block out this layer surface from. See the documentation of the parent option for details.
 

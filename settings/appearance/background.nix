@@ -61,8 +61,6 @@ in
     options.fullscreen-backdrop-color = ctx.nullable "fullscreen-backdrop-color" {
       type = types.str;
       description = ''
-        ${unstable-note}
-
         Background color drawn behind fullscreen windows. It is black by default, you can set it to transparent to have semitransparent window background (in case blur or transparency is enabled).
       '';
     };

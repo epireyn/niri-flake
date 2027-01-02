@@ -869,6 +869,22 @@ in
             ])
           ];
         }
+        {
+          options.offscreen-fps = nullable types.int // {
+            description = ''
+              Keep a window redrawing even when it's invisible.
+
+              Normally, niri (and other Wayland compositors) stop invisible windows from redrawing (when they're outside the view, or on a different workspace, or obscured by other windows). This helps conserve resources, and is actually required by some apps like Firefox to correctly detect when its window is occluded.
+
+              However, it causes problems with some games that use VSync and aren't prepared to hang for a long time. In this case, you can set offscreen-fps to some low FPS value (up to 30; higher means more power drain). Then, niri will keep telling this window to draw new frames at roughly this FPS at all times.
+            '';
+          };
+          render = config: [
+            (lib.mkIf (config.offscreen-fps != null) [
+              (kdl.leaf "offscreen-fps" config.offscreen-fps)
+            ])
+          ];
+        }
       ];
     };
     render = config: map (r: r.rendered) config.window-rules;

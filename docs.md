@@ -4418,6 +4418,13 @@ The default behavior, when this rule is null, picks between focusing and marking
 
 
 
+## `programs.niri.settings.window-rules.*.grab-mouse-when-focused`
+- type: `boolean`
+- default: `false`
+
+Forces your mouse to stay within the window while the window is in focus. Primarily intended for games that do not properly grab the mouse.
+
+
 ## `programs.niri.settings.window-rules.*.baba-is-float`
 - type: `null or boolean`
 - default: `null`

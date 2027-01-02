@@ -17,6 +17,7 @@ let
     make-rendered-options
     make-rendered-section
     nullable
+    optional
     float-or-int
     record
     required
@@ -827,6 +828,18 @@ in
           render = config: [
             (lib.mkIf (config.on-xdg-activate != null) [
               (kdl.leaf "on-xdg-activate" config.on-xdg-activate)
+            ])
+          ];
+        }
+        {
+          options.grab-mouse-when-focused = optional types.bool false // {
+            description = ''
+              Forces your mouse to stay within the window while the window is in focus. Primarily intended for games that do not properly grab the mouse.
+            '';
+          };
+          render = config: [
+            (lib.mkIf (config.grab-mouse-when-focused == true) [
+              (kdl.leaf "grab-mouse-when-focused" config.grab-mouse-when-focused)
             ])
           ];
         }
